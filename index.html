@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Serra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f0f0f;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #c8a96b;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 8% 80px;
+      background:
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #ddd;
+      margin-bottom: 35px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: #c8a96b;
+      color: black;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #e5c88d;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #c8a96b;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      height: 450px;
+    }
+
+    .about-text p {
+      line-height: 1.8;
+      color: #ccc;
+      margin-top: 15px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: #1b1b1b;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .project-card-content {
+      padding: 20px;
+    }
+
+    .project-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: #bbb;
+      line-height: 1.6;
+    }
+
+    .calculator {
+      background: #1a1a1a;
+      border-radius: 25px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .calculator p {
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #2b2b2b;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #c8a96b;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+
+    .socials {
+      margin-top: 25px;
+    }
+
+    .socials a {
+      text-decoration: none;
+      color: white;
+      margin: 0 12px;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .socials a:hover {
+      color: #c8a96b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #090909;
+      color: #888;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.7rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Studio Serra</div>
+
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Studio Serra</h1>
+
+      <p>
+        Transformando ideias em espaços modernos, funcionais e criativos.
+        Projetos arquitetônicos com estética minimalista e foco em conforto.
+      </p>
+
+      <a href="#projetos" class="btn">Ver Projetos</a>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2 class="section-title">Sobre Mim</h2>
+
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Arquitetura moderna">
+
+      <div class="about-text">
+        <p>
+          Meu nome é Enzo Serra e sou apaixonado por arquitetura, design e estruturas modernas.
+          Sempre gostei de desenhar, analisar plantas baixas, observar ambientes e imaginar novas possibilidades para os espaços.
+        </p>
+
+        <p>
+          O Studio Serra busca unir estética, funcionalidade e conforto em cada projeto,
+          criando ambientes modernos, sofisticados e planejados para melhorar a experiência das pessoas.
+        </p>
+
+        <p>
+          Nesta landing page você pode conhecer alguns projetos conceituais e utilizar um simulador rápido de orçamento arquitetônico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2 class="section-title">Projetos</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop" alt="Casa moderna">
+
+        <div class="project-card-content">
+          <h3>Casa Minimalista</h3>
+          <p>
+            Projeto residencial moderno com iluminação natural e design minimalista.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="Interior moderno">
+
+        <div class="project-card-content">
+          <h3>Interior Contemporâneo</h3>
+          <p>
+            Ambientes sofisticados com integração entre conforto, funcionalidade e elegância.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop" alt="Projeto arquitetônico">
+
+        <div class="project-card-content">
+          <h3>Residência Premium</h3>
+          <p>
+            Projeto focado em espaços amplos, fachada moderna e integração com a natureza.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="simulador">
+    <h2 class="section-title">Simulador de Orçamento</h2>
+
+    <div class="calculator">
+      <p>
+        Faça uma estimativa rápida para um projeto arquitetônico personalizado.
+      </p>
+
+      <div class="form-group">
+        <label>Metragem da casa (m²)</label>
+        <input type="number" id="metros" placeholder="Ex: 120">
+      </div>
+
+      <div class="form-group">
+        <label>Quantidade de quartos</label>
+        <input type="number" id="quartos" placeholder="Ex: 3">
+      </div>
+
+      <div class="form-group">
+        <label>Estilo arquitetônico</label>
+
+        <select id="estilo">
+          <option value="1">Minimalista</option>
+          <option value="1.2">Contemporâneo</option>
+          <option value="1.4">Luxo Moderno</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="calcularOrcamento()">
+        Calcular Estimativa
+      </button>
+
+      <div class="result" id="resultado"></div>
+    </div>
+  </section>
+
+  <section id="contato" class="contact">
+    <h2 class="section-title">Contato</h2>
+
+    <p>
+      Gostou do meu trabalho? Entre em contato para futuros projetos.
+    </p>
+
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Email</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Studio Serra — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function calcularOrcamento() {
+      const metros = Number(document.getElementById('metros').value);
+      const quartos = Number(document.getElementById('quartos').value);
+      const estilo = Number(document.getElementById('estilo').value);
+
+      if (!metros || !quartos) {
+        document.getElementById('resultado').innerHTML = 'Preencha todos os campos corretamente.';
+        return;
+      }
+
+      let valorBase = metros * 120;
+      let adicionalQuartos = quartos * 2500;
+
+      let total = (valorBase + adicionalQuartos) * estilo;
+
+      document.getElementById('resultado').innerHTML =
+        `Estimativa do projeto: R$ ${total.toLocaleString('pt-BR', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+    }
+  </script>
+
+</body>
+</html>
